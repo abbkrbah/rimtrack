@@ -24,42 +24,48 @@ const FEATURES = [
 export default function Home() {
   return (
     <div className="animate-fadeInUp">
-            {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
+     {/* HERO */}
+      <section className="relative overflow-hidden bg-[#172B3D]">
+        {/* Image panoramique cadrée en haut pour montrer le mot "RimTrack" */}
+        <div className="relative w-full">
           <img
             src="/images/banner-rimtrack.jpg"
-            alt="Désert mauritanien"
-            className="w-full h-full object-cover object-left"
+            alt="RimTrack — Logistique & Transport Mauritanie"
+            className="w-full h-[280px] md:h-[380px] lg:h-[440px] object-cover object-[center_20%]"
           />
         </div>
 
-        {/* Overlay dégradé : sombre à gauche pour le texte, transparent à droite pour le logo de l'image */}
-        <div className="absolute inset-0 bg-gradient-to-r from-rim-night/85 via-rim-night/55 to-transparent" />
+        {/* Voile dégradé uniquement à gauche pour la lisibilité du panneau */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#172B3D]/80 via-[#172B3D]/30 to-transparent pointer-events-none" />
 
-        <div className="relative max-w-7xl mx-auto px-4 py-20 md:py-32 text-rim-offWhite">
-          <span className="inline-block px-3 py-1 rounded-full bg-rim-gold text-rim-night text-xs font-bold uppercase tracking-wider mb-4">
-            Transport interurbain · Mauritanie
-          </span>
+        {/* Panneau texte compact en haut à gauche */}
+        <div className="absolute inset-0 flex items-start">
+          <div className="max-w-7xl w-full mx-auto px-4 pt-6 md:pt-10">
+            <div className="max-w-sm rounded-xl bg-[#FAF8F2]/95 backdrop-blur-md p-4 md:p-5 shadow-xl border border-[#D9B77E]">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#F5B400] text-[#172B3D] text-[10px] font-bold uppercase tracking-wider mb-2">
+                Transport interurbain · Mauritanie
+              </span>
 
-          <h1 className="text-3xl md:text-5xl font-extrabold leading-tight max-w-2xl text-rim-green bg-rim-offWhite/90 rounded-xl px-3 py-2 inline-block shadow-soft">
-            Le transport mauritanien entre dans une nouvelle ère
-          </h1>
+              <h1 className="text-xl md:text-2xl font-extrabold leading-tight text-[#087A4B]">
+                Le transport mauritanien entre dans une nouvelle ère
+              </h1>
 
-          <p className="mt-4 text-base md:text-lg font-medium max-w-xl text-rim-green bg-rim-offWhite/85 rounded-lg px-3 py-1.5 inline-block shadow-soft">
-            Suivez vos trajets, vos véhicules et vos colis en temps réel.
-          </p>
+              <p className="mt-2 text-xs md:text-sm font-medium text-[#172B3D]">
+                Suivez vos trajets, vos véhicules et vos colis en temps réel.
+              </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/track" className="rim-btn rim-btn-gold shadow-lg">
-              <QrCode size={18} /> Suivre un colis
-            </Link>
-            <Link
-              to="/map"
-              className="rim-btn bg-rim-offWhite/95 text-rim-green hover:bg-rim-offWhite shadow-lg"
-            >
-              <Map size={18} /> Explorer la carte
-            </Link>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Link to="/track" className="rim-btn rim-btn-primary !text-[#FAF8F2] shadow text-xs py-2 px-3">
+                  <QrCode size={14} /> Suivre un colis
+                </Link>
+                <Link
+                  to="/map"
+                  className="rim-btn bg-white !text-[#087A4B] border border-[#087A4B] hover:bg-[#E8D1A0]/40 shadow text-xs py-2 px-3"
+                >
+                  <Map size={14} /> Explorer la carte
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
