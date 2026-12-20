@@ -29,7 +29,7 @@ export default function Home() {
         {/* Image panoramique cadrée en haut pour montrer le mot "RimTrack" */}
         <div className="relative w-full">
           <img
-            src="/images/banner-rimtrack.jpg"
+            src="/images/banner-rimtrack.jpg?v=2"
             alt="RimTrack — Logistique & Transport Mauritanie"
             className="w-full h-[280px] md:h-[380px] lg:h-[440px] object-cover object-[center_20%]"
           />
