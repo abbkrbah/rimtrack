@@ -11,7 +11,8 @@ export default defineConfig({
       includeAssets: ['icons/logo-rimtrack.png', 'images/banner-rimtrack.jpg'],
       manifest: false,
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,geojson}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg}'],
+        maximumFileSizeToCacheInBytes: 6 * 1024 * 1024, // 6 Mo
         runtimeCaching: [
           {
             urlPattern: /\/data\/.*\.geojson$/,
