@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist",
+        "installCommand": "npm install",
+        "buildCommand": "npm run build"
+      }
+    },
+    {
+      "src": "server/src/index.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/server/src/index.ts" },
+    { "src": "/(.*\\.(js|css|png|jpg|jpeg|svg|ico|woff|woff2))$", "dest": "/dist/$1" },
+    { "src": "/(.*)", "dest": "/dist/index.html" }
+  ]
+}

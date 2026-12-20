@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rim-green: #087A4B;
+  --rim-green-light: #11965B;
+  --rim-gold: #F5B400;
+  --rim-sand: #E8D1A0;
+  --rim-sand-dark: #D9B77E;
+  --rim-sand-deep: #B88A50;
+  --rim-night: #172B3D;
+  --rim-offwhite: #FAF8F2;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--rim-offwhite);
+  color: var(--rim-night);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fond dégradé sable réutilisable */
+.bg-sand-gradient {
+  background: linear-gradient(135deg, #FAF8F2 0%, #E8D1A0 60%, #D9B77E 100%);
+}
+
+.bg-dune-gradient {
+  background: linear-gradient(180deg, rgba(250,248,242,0.95) 0%, rgba(232,209,160,0.85) 100%);
+}
+
+/* Cartes */
+.rim-card {
+  background: #FFFFFF;
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 32px rgba(23, 43, 61, 0.10);
+  border: 1px solid rgba(232, 209, 160, 0.5);
+}
+
+.rim-card-glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 32px rgba(23, 43, 61, 0.12);
+}
+
+/* Boutons */
+.rim-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.85rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  cursor: pointer;
+  border: none;
+}
+.rim-btn:active { transform: scale(0.97); }
+
+.rim-btn-primary {
+  background: linear-gradient(135deg, #087A4B, #11965B);
+  color: #FAF8F2;
+  box-shadow: 0 4px 14px rgba(8, 122, 75, 0.35);
+}
+.rim-btn-primary:hover { box-shadow: 0 6px 20px rgba(8, 122, 75, 0.45); }
+
+.rim-btn-gold {
+  background: linear-gradient(135deg, #F5B400, #D9B77E);
+  color: #172B3D;
+  box-shadow: 0 4px 14px rgba(245, 180, 0, 0.35);
+}
+
+.rim-btn-outline {
+  background: transparent;
+  color: #087A4B;
+  border: 2px solid #087A4B;
+}
+.rim-btn-outline:hover { background: rgba(8, 122, 75, 0.08); }
+
+.rim-btn-danger {
+  background: #b91c1c;
+  color: #fff;
+}
+
+/* Inputs */
+.rim-input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid #D9B77E;
+  background: #FAF8F2;
+  font-size: 0.9rem;
+  color: #172B3D;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.rim-input:focus {
+  outline: none;
+  border-color: #087A4B;
+  box-shadow: 0 0 0 3px rgba(8, 122, 75, 0.15);
+}
+
+.rim-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #172B3D;
+  margin-bottom: 0.3rem;
+}
+
+/* Badges de statut */
+.rim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rim-badge-registered { background: #e2e8f0; color: #334155; }
+.rim-badge-pending_departure { background: #fef3c7; color: #92400e; }
+.rim-badge-in_transit { background: #dbeafe; color: #1e40af; }
+.rim-badge-arrived { background: #d1fae5; color: #065f46; }
+.rim-badge-out_for_delivery { background: #ede9fe; color: #5b21b6; }
+.rim-badge-delivered { background: #bbf7d0; color: #166534; }
+.rim-badge-returned { background: #fee2e2; color: #991b1b; }
+
+/* Scrollbar discrète */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #D9B77E; border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Leaflet overrides pour intégration désert */
+.leaflet-container {
+  background: #E8D1A0;
+  font-family: inherit;
+  border-radius: 1rem;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 0.9rem;
+  box-shadow: 0 8px 24px rgba(23, 43, 61, 0.25);
+}
+
+.rim-city-label {
+  background: rgba(23, 43, 61, 0.85);
+  color: #FAF8F2;
+  border: none;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.rim-city-label::before {
+  border-right-color: rgba(23, 43, 61, 0.85) !important;
+}
+
+.quartier-label {
+  pointer-events: none;
+  background: transparent;
+  border: none;
+}

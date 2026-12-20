@@ -1,0 +1,15 @@
+{
+  "name": "RimTrack — Transport Mauritanie",
+  "short_name": "RimTrack",
+  "description": "Suivi du transport interurbain et des colis en Mauritanie",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F2",
+  "theme_color": "#087A4B",
+  "orientation": "portrait-primary",
+  "lang": "fr",
+  "icons": [
+    { "src": "/icons/logo-rimtrack.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/logo-rimtrack.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
