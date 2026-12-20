@@ -24,32 +24,40 @@ const FEATURES = [
 export default function Home() {
   return (
     <div className="animate-fadeInUp">
-      {/* HERO */}
+            {/* HERO */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <img
             src="/images/banner-rimtrack.jpg"
             alt="Désert mauritanien"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-left"
           />
         </div>
-        {/* Overlay sombre pour rendre les textes lisibles */}
-        <div className="absolute inset-0 bg-gradient-to-r from-rim-night/90 via-rim-night/70 to-rim-night/30" />
-        <div className="relative max-w-7xl mx-auto px-4 py-24 md:py-36 text-rim-offWhite">
+
+        {/* Overlay dégradé : sombre à gauche pour le texte, transparent à droite pour le logo de l'image */}
+        <div className="absolute inset-0 bg-gradient-to-r from-rim-night/85 via-rim-night/55 to-transparent" />
+
+        <div className="relative max-w-7xl mx-auto px-4 py-20 md:py-32 text-rim-offWhite">
           <span className="inline-block px-3 py-1 rounded-full bg-rim-gold text-rim-night text-xs font-bold uppercase tracking-wider mb-4">
             Transport interurbain · Mauritanie
           </span>
-          <h1 className="text-3xl md:text-5xl font-extrabold leading-tight max-w-2xl drop-shadow-lg">
+
+          <h1 className="text-3xl md:text-5xl font-extrabold leading-tight max-w-2xl text-rim-green bg-rim-offWhite/90 rounded-xl px-3 py-2 inline-block shadow-soft">
             Le transport mauritanien entre dans une nouvelle ère
           </h1>
-          <p className="mt-4 text-base md:text-lg text-rim-sand max-w-xl drop-shadow">
+
+          <p className="mt-4 text-base md:text-lg font-medium max-w-xl text-rim-green bg-rim-offWhite/85 rounded-lg px-3 py-1.5 inline-block shadow-soft">
             Suivez vos trajets, vos véhicules et vos colis en temps réel.
           </p>
+
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/driver" className="rim-btn rim-btn-gold">
+            <Link to="/track" className="rim-btn rim-btn-gold shadow-lg">
               <QrCode size={18} /> Suivre un colis
             </Link>
-            <Link to="/map" className="rim-btn rim-btn-outline !text-rim-offWhite !border-rim-offWhite hover:!bg-white/15">
+            <Link
+              to="/map"
+              className="rim-btn bg-rim-offWhite/95 text-rim-green hover:bg-rim-offWhite shadow-lg"
+            >
               <Map size={18} /> Explorer la carte
             </Link>
           </div>
