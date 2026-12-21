@@ -55,21 +55,21 @@ export default function Home() {
           <img
             src="/images/banner-rimtrack.jpg"
             alt="RimTrack — Logistique & Transport Mauritanie"
-            className="w-full h-[200px] sm:h-[320px] lg:h-[420px] object-cover object-[center_25%]"
+            className="block w-full h-auto md:h-[320px] lg:h-[420px] md:object-cover md:object-[center_25%]"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#172B3D]/85 via-[#172B3D]/40 to-transparent pointer-events-none" />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#172B3D]/85 via-[#172B3D]/40 to-transparent pointer-events-none" />
 
-        <div className="absolute inset-0 flex items-start">
-          <div className="max-w-7xl w-full mx-auto px-3 sm:px-4 pt-3 sm:pt-6">
-            <div className="max-w-[260px] sm:max-w-sm rounded-xl bg-[#FAF8F2]/95 backdrop-blur-md p-3 sm:p-5 shadow-xl border border-[#D9B77E]">
+        <div className="md:absolute md:inset-0 flex items-start">
+          <div className="max-w-7xl w-full mx-auto px-3 sm:px-4 py-3 md:pb-0 md:pt-6">
+            <div className="w-full md:max-w-sm rounded-xl bg-[#FAF8F2]/95 backdrop-blur-md p-3 sm:p-5 shadow-xl border border-[#D9B77E]">
               <span className="inline-block px-2 py-0.5 rounded-full bg-[#F5B400] text-[#172B3D] text-[9px] sm:text-[10px] font-bold uppercase tracking-wider mb-1.5 sm:mb-2">
                 Transport interurbain · Mauritanie
               </span>
               <h1 className="text-base sm:text-2xl font-extrabold leading-tight text-[#087A4B]">
                 Le transport mauritanien entre dans une nouvelle ère
               </h1>
-              <p className="mt-1.5 text-[11px] sm:text-sm font-medium text-[#172B3D] hidden sm:block">
+              <p className="mt-1.5 text-sm font-medium text-[#172B3D]">
                 Suivez vos trajets, vos véhicules et vos colis en temps réel.
               </p>
               <div className="mt-2 sm:mt-3 flex flex-wrap gap-2">
@@ -88,8 +88,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* STATS — sur mobile : pas de marge négative, grille 2x2 */}
-      <section className="max-w-7xl mx-auto px-4 mt-4 sm:-mt-8 relative z-10">
+      {/* STATS : grille 2x2 sur mobile, chevauchement du hero seulement sur grand écran */}
+      <section className="max-w-7xl mx-auto px-4 mt-4 lg:-mt-8 relative z-10">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           {STATS.map(({ label, value, icon: Icon }) => (
             <div key={label} className="rim-card p-3 sm:p-4 flex items-center gap-3">
