@@ -1,3 +1,6 @@
+import dotenv from 'dotenv';
+dotenv.config({ path: new URL('../../.env', import.meta.url).pathname });
+
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import { Pool } from 'pg';
@@ -5,21 +8,25 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import crypto from 'node:crypto';
 
+// --- Diagnostic au démarrage ---
+console.log('=== RimTrack API boot ===');
+console.log('CWD:', process.cwd());
+console.log('DATABASE_URL défini ?', Boolean(process.env.DATABASE_URL));
+console.log('DATABASE_URL type:', typeof process.env.DATABASE_URL);
+
+if (!process.env.DATABASE_URL || typeof process.env.DATABASE_URL !== 'string') {
+  throw new Error(
+    'DATABASE_URL manquante ou invalide. Vérifiez le fichier .env à la racine du projet (~/rimtrack/.env).'
+  );
+}
+
 const app = express();
 const port = Number(process.env.PORT ?? 4000);
 const JWT_SECRET = process.env.JWT_SECRET ?? 'rimtrack-dev-secret-change-me';
 
 app.use(cors());
 app.use(express.json({ limit: '4mb' }));
-/*
-const db = new Pool({
-  host: process.env.PGHOST ?? 'localhost',
-  port: Number(process.env.PGPORT ?? 5432),
-  user: process.env.PGUSER ?? 'postgres',
-  password: process.env.PGPASSWORD ?? 'postgres',
-  database: process.env.PGDATABASE ?? 'rimtrack'
-});
-*/
+
 const db = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: process.env.VERCEL === '1' ? { rejectUnauthorized: false } : undefined

@@ -1,68 +1,86 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Truck, Package, Map, Building2, Bell, QrCode, ArrowRight, MapPin, TrendingUp
 } from 'lucide-react';
 import { CORRIDORS } from '@/data/corridors';
 import { WILAYAS } from '@/data/geoCatalog';
+import { api } from '@/services/api';
 
-const STATS = [
-  { label: 'Véhicules actifs', value: '128', icon: Truck, hint: 'démo' },
-  { label: 'Colis transportés', value: '4 320', icon: Package, hint: 'démo' },
-  { label: 'Agences partenaires', value: '37', icon: Building2, hint: 'démo' },
-  { label: 'Destinations couvertes', value: '13', icon: MapPin, hint: 'démo' }
-];
-
-const FEATURES = [
-  { icon: Map, title: 'Suivi GPS', desc: 'Localisez vos véhicules en temps réel sur la carte de Mauritanie.' },
-  { icon: Package, title: 'Gestion des colis', desc: 'Enregistrez, suivez et tracez chaque colis de bout en bout.' },
-  { icon: Truck, title: 'Cartographie interactive', desc: 'Wilayas, corridors routiers et agences sur une carte 3D.' },
-  { icon: Building2, title: 'Gestion des agences', desc: 'Tableaux de bord dédiés aux agences de transport.' },
-  { icon: Bell, title: 'Notifications', desc: 'Alertes de statut, de retard et de livraison.' },
-  { icon: QrCode, title: 'Traçabilité QR', desc: 'Chaque colis dispose d’un QR code scannable à chaque étape.' }
-];
+interface Stats {
+  vehicles: number | null;
+  parcels: number | null;
+  agencies: number | null;
+  destinations: number | null;
+}
 
 export default function Home() {
+  const [stats, setStats] = useState<Stats>({
+    vehicles: null, parcels: null, agencies: null, destinations: null
+  });
+
+  useEffect(() => {
+    (async () => {
+      const [v, p] = await Promise.all([api.vehicles.list(), api.parcels.list()]);
+      setStats({
+        vehicles: v.ok ? v.data.length : null,
+        parcels: p.ok ? p.data.length : null,
+        agencies: null,              // pas d'endpoint /api/agencies encore
+        destinations: WILAYAS.length
+      });
+    })();
+  }, []);
+
+  const STATS = [
+    { label: 'Véhicules actifs', value: stats.vehicles, icon: Truck },
+    { label: 'Colis enregistrés', value: stats.parcels, icon: Package },
+    { label: 'Agences partenaires', value: stats.agencies, icon: Building2 },
+    { label: 'Destinations couvertes', value: stats.destinations, icon: MapPin }
+  ];
+
+  const FEATURES = [
+    { icon: Map, title: 'Suivi GPS', desc: 'Localisez vos véhicules en temps réel sur la carte de Mauritanie.' },
+    { icon: Package, title: 'Gestion des colis', desc: 'Enregistrez, suivez et tracez chaque colis de bout en bout.' },
+    { icon: Truck, title: 'Cartographie interactive', desc: 'Wilayas, corridors routiers et agences sur une carte satellite.' },
+    { icon: Building2, title: 'Gestion des agences', desc: 'Tableaux de bord dédiés aux agences de transport.' },
+    { icon: Bell, title: 'Notifications', desc: 'Alertes de statut, de retard et de livraison.' },
+    { icon: QrCode, title: 'Traçabilité QR', desc: 'Chaque colis dispose d’un QR code scannable à chaque étape.' }
+  ];
+
   return (
     <div className="animate-fadeInUp">
-     {/* HERO */}
+      {/* HERO compact */}
       <section className="relative overflow-hidden bg-[#172B3D]">
-        {/* Image panoramique cadrée en haut pour montrer le mot "RimTrack" */}
         <div className="relative w-full">
           <img
-            src="/images/banner-rimtrack.jpg?v=2"
+            src="/images/banner-rimtrack.jpg"
             alt="RimTrack — Logistique & Transport Mauritanie"
-            className="w-full h-[280px] md:h-[380px] lg:h-[440px] object-cover object-[center_20%]"
+            className="w-full h-[200px] sm:h-[320px] lg:h-[420px] object-cover object-[center_25%]"
           />
         </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#172B3D]/85 via-[#172B3D]/40 to-transparent pointer-events-none" />
 
-        {/* Voile dégradé uniquement à gauche pour la lisibilité du panneau */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#172B3D]/80 via-[#172B3D]/30 to-transparent pointer-events-none" />
-
-        {/* Panneau texte compact en haut à gauche */}
         <div className="absolute inset-0 flex items-start">
-          <div className="max-w-7xl w-full mx-auto px-4 pt-6 md:pt-10">
-            <div className="max-w-sm rounded-xl bg-[#FAF8F2]/95 backdrop-blur-md p-4 md:p-5 shadow-xl border border-[#D9B77E]">
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#F5B400] text-[#172B3D] text-[10px] font-bold uppercase tracking-wider mb-2">
+          <div className="max-w-7xl w-full mx-auto px-3 sm:px-4 pt-3 sm:pt-6">
+            <div className="max-w-[260px] sm:max-w-sm rounded-xl bg-[#FAF8F2]/95 backdrop-blur-md p-3 sm:p-5 shadow-xl border border-[#D9B77E]">
+              <span className="inline-block px-2 py-0.5 rounded-full bg-[#F5B400] text-[#172B3D] text-[9px] sm:text-[10px] font-bold uppercase tracking-wider mb-1.5 sm:mb-2">
                 Transport interurbain · Mauritanie
               </span>
-
-              <h1 className="text-xl md:text-2xl font-extrabold leading-tight text-[#087A4B]">
+              <h1 className="text-base sm:text-2xl font-extrabold leading-tight text-[#087A4B]">
                 Le transport mauritanien entre dans une nouvelle ère
               </h1>
-
-              <p className="mt-2 text-xs md:text-sm font-medium text-[#172B3D]">
+              <p className="mt-1.5 text-[11px] sm:text-sm font-medium text-[#172B3D] hidden sm:block">
                 Suivez vos trajets, vos véhicules et vos colis en temps réel.
               </p>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                <Link to="/track" className="rim-btn rim-btn-primary !text-[#FAF8F2] shadow text-xs py-2 px-3">
-                  <QrCode size={14} /> Suivre un colis
+              <div className="mt-2 sm:mt-3 flex flex-wrap gap-2">
+                <Link to="/track" className="rim-btn rim-btn-primary !text-[#FAF8F2] shadow text-[11px] sm:text-xs py-1 sm:py-1.5 px-2 sm:px-3">
+                  <QrCode size={13} /> Suivre un colis
                 </Link>
                 <Link
                   to="/map"
-                  className="rim-btn bg-white !text-[#087A4B] border border-[#087A4B] hover:bg-[#E8D1A0]/40 shadow text-xs py-2 px-3"
+                  className="rim-btn bg-white !text-[#087A4B] border border-[#087A4B] hover:bg-[#E8D1A0]/40 shadow text-[11px] sm:text-xs py-1 sm:py-1.5 px-2 sm:px-3"
                 >
-                  <Map size={14} /> Explorer la carte
+                  <Map size={13} /> Explorer la carte
                 </Link>
               </div>
             </div>
@@ -70,18 +88,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* STATS */}
-      <section className="max-w-7xl mx-auto px-4 -mt-8 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {STATS.map(({ label, value, icon: Icon, hint }) => (
-            <div key={label} className="rim-card p-4 flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-rim-green/10 text-rim-green flex items-center justify-center">
-                <Icon size={22} />
+      {/* STATS — sur mobile : pas de marge négative, grille 2x2 */}
+      <section className="max-w-7xl mx-auto px-4 mt-4 sm:-mt-8 relative z-10">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          {STATS.map(({ label, value, icon: Icon }) => (
+            <div key={label} className="rim-card p-3 sm:p-4 flex items-center gap-3">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-rim-green/10 text-rim-green flex items-center justify-center shrink-0">
+                <Icon size={20} />
               </div>
-              <div>
-                <div className="text-xl font-extrabold text-rim-night">{value}</div>
-                <div className="text-xs text-rim-night/60">{label}</div>
-                <div className="text-[10px] text-rim-sandDeep uppercase">données {hint}</div>
+              <div className="min-w-0">
+                <div className="text-lg sm:text-xl font-extrabold text-rim-night">
+                  {value === null ? '—' : value.toLocaleString('fr-FR')}
+                </div>
+                <div className="text-[11px] sm:text-xs text-rim-night/60 truncate">{label}</div>
               </div>
             </div>
           ))}
@@ -89,35 +108,35 @@ export default function Home() {
       </section>
 
       {/* FEATURES */}
-      <section className="max-w-7xl mx-auto px-4 py-16">
-        <h2 className="text-2xl md:text-3xl font-bold text-rim-night mb-2">Fonctionnalités clés</h2>
-        <p className="text-rim-night/60 mb-8 max-w-2xl">
+      <section className="max-w-7xl mx-auto px-4 py-12 sm:py-16">
+        <h2 className="text-xl sm:text-3xl font-bold text-rim-night mb-2">Fonctionnalités clés</h2>
+        <p className="text-rim-night/60 mb-6 sm:mb-8 max-w-2xl text-sm sm:text-base">
           Une plateforme pensée pour les réalités du réseau de transport mauritanien.
         </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {FEATURES.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="rim-card p-5 hover:shadow-card transition">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-rim-green to-rim-greenLight text-white flex items-center justify-center mb-3">
-                <Icon size={22} />
+            <div key={title} className="rim-card p-4 sm:p-5 hover:shadow-card transition">
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-rim-green to-rim-greenLight text-white flex items-center justify-center mb-3">
+                <Icon size={20} />
               </div>
-              <h3 className="font-bold text-rim-night">{title}</h3>
-              <p className="text-sm text-rim-night/70 mt-1">{desc}</p>
+              <h3 className="font-bold text-rim-night text-sm sm:text-base">{title}</h3>
+              <p className="text-xs sm:text-sm text-rim-night/70 mt-1">{desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* CORRIDORS */}
-      <section className="bg-sand-gradient py-16">
+      <section className="bg-sand-gradient py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-center gap-2 mb-2">
             <TrendingUp size={22} className="text-rim-green" />
-            <h2 className="text-2xl md:text-3xl font-bold text-rim-night">Principaux corridors</h2>
+            <h2 className="text-xl sm:text-3xl font-bold text-rim-night">Principaux corridors</h2>
           </div>
-          <p className="text-rim-night/70 mb-8 max-w-2xl">
+          <p className="text-rim-night/70 mb-6 sm:mb-8 max-w-2xl text-sm sm:text-base">
             Les axes majeurs qui structurent le transport interurbain en Mauritanie.
           </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {CORRIDORS.map((c) => (
               <div key={c.id} className="rim-card-glass p-4">
                 <div className="flex items-center gap-2 mb-2">
@@ -142,11 +161,11 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="max-w-7xl mx-auto px-4 py-16 text-center">
-        <h2 className="text-2xl md:text-3xl font-bold text-rim-night">
+      <section className="max-w-7xl mx-auto px-4 py-12 sm:py-16 text-center">
+        <h2 className="text-xl sm:text-3xl font-bold text-rim-night">
           Prêt à moderniser votre logistique ?
         </h2>
-        <p className="text-rim-night/60 mt-2 mb-6">
+        <p className="text-rim-night/60 mt-2 mb-6 text-sm sm:text-base">
           {WILAYAS.length} wilayas couvertes · Fonctionne hors ligne · Synchronisation automatique
         </p>
         <Link to="/agency" className="rim-btn rim-btn-primary">

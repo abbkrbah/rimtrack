@@ -10,18 +10,32 @@ export default defineConfig({
             includeAssets: ['icons/logo-rimtrack.png', 'images/banner-rimtrack.jpg'],
             manifest: false,
             workbox: {
+                // Force le nouveau SW à s'activer et contrôler les onglets ouverts
+                skipWaiting: true,
+                clientsClaim: true,
+                cleanupOutdatedCaches: true,
+                // Pré-cache uniquement les assets essentiels
                 globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg}'],
-                maximumFileSizeToCacheInBytes: 6 * 1024 * 1024, // 6 Mo
+                // Exclut les gros GeoJSON du pré-cache (seront mis en cache à la demande)
+                globIgnores: ['**/data/**'],
+                // Autorise des fichiers jusqu'à 6 Mo (sécurité pour les images/JS)
+                maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
                 runtimeCaching: [
                     {
                         urlPattern: /\/data\/.*\.geojson$/,
                         handler: 'CacheFirst',
-                        options: { cacheName: 'rimtrack-geo', expiration: { maxAgeSeconds: 60 * 60 * 24 * 30 } }
+                        options: {
+                            cacheName: 'rimtrack-geo',
+                            expiration: { maxAgeSeconds: 60 * 60 * 24 * 30, maxEntries: 50 }
+                        }
                     },
                     {
                         urlPattern: /\/api\/.*/,
                         handler: 'NetworkFirst',
-                        options: { cacheName: 'rimtrack-api', networkTimeoutSeconds: 5 }
+                        options: {
+                            cacheName: 'rimtrack-api',
+                            networkTimeoutSeconds: 5
+                        }
                     }
                 ]
             }
